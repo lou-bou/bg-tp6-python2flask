@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Gestion des personnes</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="conteneur">
+    <h2>Gestion des personnes</h2>
+
+    <table id="tableau">
+        <tr>
+            <th>N°</th><th>Nom</th><th>Prénom</th><th>Points</th>
+        </tr>
+        {% for p in persons %}
+        <tr>
+            <td class="num">{{ loop.index }}</td>
+            <td>{{ p["nom"] }}</td>
+            <td>{{ p["prenom"] }}</td>
+            <td class="pts">{{ p["points"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="resume">
+        <span id="nbLignes">{{ lignes }} ligne(s)</span>
+        <span id="totalPoints">Total point(s)= {{ points }}</span>
+    </div>
+
+    <div class="controles">
+        <a class="btn or"    href="/dataJson">Console Tableau</a>
+        <a class="btn rouge" href="/formDelete">Supprimer</a>
+        <a class="btn vert"  href="/formAdd">Ajouter</a>
+    </div>
+</div>
+</body>
+</html>
